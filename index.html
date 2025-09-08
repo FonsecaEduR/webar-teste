@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+  </head>
+  <body style="margin: 0; overflow: hidden;">
+    <!-- Ativa AR.js com a câmera -->
+    <a-scene embedded arjs>
+      
+      <!-- Luz para iluminar o modelo -->
+      <a-light type="directional" position="0 1 1" intensity="1"></a-light>
+      
+      <!-- Marcador (hiro é o padrão, você imprime depois) -->
+      <a-marker preset="hiro">
+        <!-- Modelo 3D: aqui pode trocar o link do .glb -->
+        <a-entity 
+          gltf-model="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models/2.0/Duck/glTF-Binary/Duck.glb" 
+          scale="0.5 0.5 0.5" 
+          rotation="0 180 0">
+        </a-entity>
+      </a-marker>
+      
+      <!-- Câmera -->
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>
